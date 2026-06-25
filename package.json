@@ -1,0 +1,28 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "autoprefixer": "^10.5.0",
+        "axios": "^1.11.0",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^2.0.0",
+        "postcss": "^8.5.13",
+        "tailwindcss": "^3.4.19",
+        "vite": "^7.0.7"
+    },
+    "dependencies": {
+        "@vitejs/plugin-react": "^6.0.3",
+        "gsap": "^3.15.0",
+        "motion": "^12.41.0",
+        "ogl": "^1.0.11",
+        "react": "^19.2.7",
+        "react-dom": "^19.2.7",
+        "three": "^0.184.0"
+    }
+}

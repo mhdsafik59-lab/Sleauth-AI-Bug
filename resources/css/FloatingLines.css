@@ -1,0 +1,16 @@
+.floating-lines-container {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 0 !important; /* Pastikan di z-0 (belakang) */
+    pointer-events: auto;
+    overflow: hidden;
+}
+
+.floating-lines-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}

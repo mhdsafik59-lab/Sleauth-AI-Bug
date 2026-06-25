@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php -r \"echo PHP_VERSION;\")",
+      "Bash(php artisan *)",
+      "Bash(php -r ' *)",
+      "Bash(php *)"
+    ]
+  }
+}

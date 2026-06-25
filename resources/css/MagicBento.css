@@ -1,0 +1,91 @@
+.card-grid {
+    display: grid;
+    gap: 1em;
+    padding: 1em;
+    width: 100%;
+}
+
+.magic-bento-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    min-height: 180px;
+    padding: 1.5em;
+    border-radius: 20px;
+    border: 1px solid var(--c-hairline);
+
+    /* MODIFIKASI: Hapus background solid, biarkan inline style React yang mengatur kaca */
+    background: transparent;
+
+    overflow: hidden;
+    --glow-x: 50%;
+    --glow-y: 50%;
+    --glow-intensity: 0;
+    --glow-radius: 200px;
+}
+
+.magic-bento-card__header,
+.magic-bento-card__content {
+    position: relative;
+    color: var(--c-ink);
+    z-index: 2; /* Pastikan teks di atas efek kaca */
+}
+
+.magic-bento-card__label {
+    font-size: 13px;
+    color: var(--c-coral);
+    font-weight: bold;
+}
+
+.magic-bento-card__title {
+    font-size: 18px;
+    margin: 0 0 0.5em;
+    font-weight: 600;
+}
+
+.magic-bento-card__description {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--c-muted);
+}
+
+@media (min-width: 600px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .card-grid {
+        /* MODIFIKASI: Ubah dari 4 ke 3 agar layout 6 kartu terbagi sempurna (3 atas, 3 bawah) */
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.magic-bento-card--border-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: radial-gradient(
+        var(--glow-radius) circle at var(--glow-x) var(--glow-y),
+        rgba(255, 143, 110, var(--glow-intensity)),
+        transparent 60%
+    );
+    border-radius: inherit;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Teks dipaksa putih agar tetap terbaca jelas di atas efek kaca */
+.magic-bento-card__title,
+.magic-bento-card__description,
+.magic-bento-card__label {
+    color: #ffffff !important;
+}
